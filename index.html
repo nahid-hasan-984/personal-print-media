@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Print Media — Online Tools</title>
+<style>
+:root{--bg:#f6f8fc;--ink:#172033;--muted:#667085;--brand:#4f46e5;--line:#e6eaf2;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,"Noto Sans Bengali",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.wrap{max-width:1120px;margin:auto;padding:18px 22px}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px;color:var(--brand)}.logo span{color:#111827}
+.hero{padding:46px 0 24px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px;letter-spacing:-1.5px}.hero p{color:var(--muted);max-width:650px;margin:0}
+.pill{display:inline-block;background:#eeedff;color:var(--brand);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:14px}
+.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;margin:18px 0 24px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer;transition:.18s;min-height:142px}
+.card:hover{border-color:#b9b5ff;transform:translateY(-2px);box-shadow:0 10px 26px #28335a0c}
+.ico{width:42px;height:42px;display:grid;place-items:center;background:#f0efff;border-radius:12px;font-size:21px;margin-bottom:12px}
+.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0 35px}
+.panel.active{display:block}.panel h2{margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce1eb;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:130px;resize:vertical}
+button,.btn{border:0;background:var(--brand);color:white;padding:10px 15px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#eef0f6;color:#263044}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.preview{max-width:100%;max-height:360px;display:block;margin:14px auto;border-radius:8px;background:#f4f5f8}
+.note{background:#fff8e7;border:1px solid #f3dfaa;color:#775b16;padding:12px;border-radius:10px;font-size:13px;margin:12px 0}
+.result{background:#f5f6ff;padding:14px;border-radius:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+footer{color:var(--muted);font-size:12px;padding:30px 0}
+.back{background:#eef0f6;color:#283044}
+@media(max-width:600px){.wrap{padding:15px}.hero{padding-top:30px}.panel{padding:16px}}
+</style>
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo" style="letter-spacing:-.7px">Personal <span>Print Media</span></div><div style="font-size:12px;color:#667085">Everyday tools, in one place</div></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="pill">SIMPLE · FAST · ONLINE</div>
+<h1>আপনার প্রয়োজনীয় সব<br>অনলাইন টুল এক জায়গায়।</h1>
+<p>ছবি তৈরি, PDF সাজানো, হিসাব এবং বাংলা লেখার কাজ—সহজেই করুন। বেশিরভাগ কাজ আপনার ব্রাউজারেই সম্পন্ন হবে।</p>
+<input class="search" id="search" placeholder="কোন টুলটি খুঁজছেন? Search tools..." oninput="filterTools()">
+</section>
+<section class="grid" id="tools">
+<button class="card" data-name="passport photo crop dress" onclick="openTool('photo')"><div class="ico">📸</div><h3>Passport Photo Editor</h3><p>Photo crop, custom crop ও print-ready image</p></button>
+<button class="card" data-name="3r 4r photo resize" onclick="openTool('resize')"><div class="ico">🖼️</div><h3>3R / 4R Photo Resize</h3><p>নির্দিষ্ট প্রিন্ট সাইজ ও 300 DPI export</p></button>
+<button class="card" data-name="pdf organizer merge" onclick="openTool('pdf')"><div class="ico">📄</div><h3>PDF Organizer</h3><p>একাধিক PDF এক ফাইলে Merge করুন</p></button>
+<button class="card" data-name="age calculator date birthday" onclick="openTool('age')"><div class="ico">🎂</div><h3>Age Calculator</h3><p>জন্মতারিখ থেকে বয়স হিসাব করুন</p></button>
+<button class="card" data-name="invoice maker bill" onclick="openTool('invoice')"><div class="ico">🧾</div><h3>Invoice Maker</h3><p>আইটেম, পরিমাণ, মূল্য ও মোট হিসাব</p></button>
+<button class="card" data-name="bijoy avro unicode converter bangla" onclick="openTool('converter')"><div class="ico">ক</div><h3>Bijoy ↔ Avro Converter</h3><p>বাংলা Unicode ও Bijoy encoding রূপান্তর</p></button>
+</section>
+<section class="panel" id="photo"><button class="back" onclick="closeTools()">← সব টুল</button><h2>Passport Photo Editor</h2><p class="sub">ছবি আপলোড করে Passport/ID অনুপাত অনুযায়ী crop করুন।</p><label>ছবি নির্বাচন করুন</label><input type="file" id="photoFile" accept="image/*" onchange="loadImage(this,'photoCanvas')"><div class="row"><div><label>Crop ratio</label><select id="photoRatio"><option value="0.8">4:5 (Portrait)</option><option value="0.75">3:4</option><option value="1">1:1 (Square)</option><option value="free">Free / Original ratio</option></select></div><div><label>Export width (px)</label><input id="photoWidth" type="number" value="600"></div></div><canvas id="photoCanvas" class="preview"></canvas><button onclick="exportCanvas('photoCanvas','passport-photo.jpg')">Download Crop</button><div class="note">AI Dress Change ও background removal পরবর্তী AI integration ধাপে যুক্ত হবে। Gemini image generation API বর্তমানে Free Tier-এ নেই; তাই ফ্রি ব্যবহারের নিশ্চয়তা ছাড়া কোনো paid API চালু করা হবে না।</div></section>
+<section class="panel" id="resize"><button class="back" onclick="closeTools()">← সব টুল</button><h2>3R / 4R Photo Resize</h2><p class="sub">প্রিন্টের জন্য 300 DPI-তে ছবি তৈরি করুন।</p><label>ছবি নির্বাচন করুন</label><input type="file" id="resizeFile" accept="image/*" onchange="loadImage(this,'resizeCanvas')"><div class="row"><div><label>Print size</label><select id="printSize"><option value="4r">4R — 4 × 6 inch</option><option value="3r">3R — 3.5 × 5 inch</option></select></div><div><label>Fit method</label><select id="fitMode"><option value="cover">Fill / Crop</option><option value="contain">Fit / White space</option></select></div></div><canvas id="resizeCanvas" class="preview"></canvas><button onclick="makePrintSize()">Create Print Size</button><button class="secondary" onclick="exportCanvas('resizeCanvas','photo-print-300dpi.jpg')">Download JPG</button></section>
+<section class="panel" id="pdf"><button class="back" onclick="closeTools()">← সব টুল</button><h2>PDF Organizer</h2><p class="sub">একাধিক PDF ফাইল একত্র করুন। ফাইলের ক্রম ঠিক করে নিন।</p><label>PDF ফাইল নির্বাচন করুন</label><input type="file" id="pdfFiles" accept="application/pdf" multiple><div id="pdfList" class="result">কোনো PDF নির্বাচন করা হয়নি।</div><button onclick="mergePDFs()">Merge & Download PDF</button><div id="pdfStatus"></div></section>
+<section class="panel" id="age"><button class="back" onclick="closeTools()">← সব টুল</button><h2>Age Calculator</h2><p class="sub">জন্মতারিখ থেকে সঠিক বয়স হিসাব করুন।</p><label>Date of birth</label><input type="date" id="dob"><label>Calculate as of</label><input type="date" id="asof"><button onclick="calculateAge()">Calculate Age</button><div id="ageResult" class="result">ফলাফল এখানে দেখা যাবে।</div></section>
+<section class="panel" id="invoice"><button class="back" onclick="closeTools()">← সব টুল</button><h2>Invoice Maker</h2><p class="sub">দোকান ও কাস্টমারের তথ্য দিয়ে ইনভয়েস তৈরি করুন।</p><div class="row"><div><label>Business name</label><input id="bizName" placeholder="Your business name"></div><div><label>Customer name</label><input id="customer" placeholder="Customer name"></div></div><label>Invoice items (প্রতি লাইনে নাম, পরিমাণ, একক মূল্য — comma দিয়ে)</label><textarea id="items" placeholder="Photocopy, 20, 2&#10;Print, 5, 10"></textarea><div class="row"><div><label>Discount</label><input id="discount" type="number" value="0"></div><div><label>Paid</label><input id="paid" type="number" value="0"></div></div><button onclick="makeInvoice()">Calculate Invoice</button><button class="secondary" onclick="window.print()">Print / Save PDF</button><div id="invoiceResult" class="result"></div></section>
+<section class="panel" id="converter"><button class="back" onclick="closeTools()">← সব টুল</button><h2>Bijoy ↔ Avro Converter</h2><p class="sub">Unicode বাংলা ও Bijoy ANSI টেক্সট রূপান্তরের জায়গা।</p><label>Input text</label><textarea id="convertInput" placeholder="এখানে বাংলা টেক্সট লিখুন বা পেস্ট করুন..."></textarea><div class="row"><div><label>Conversion direction</label><select id="convertDirection"><option value="u2b">Unicode / Avro → Bijoy</option><option value="b2u">Bijoy → Unicode / Avro</option></select></div><div style="display:flex;align-items:end"><button onclick="convertText()">Convert</button><button class="secondary" onclick="copyOutput()">Copy</button></div></div><label>Converted text</label><textarea id="convertOutput" placeholder="রূপান্তরিত টেক্সট এখানে দেখা যাবে..."></textarea><div class="note">নির্ভুল Bijoy conversion-এর জন্য যাচাইকৃত character mapping engine সংযুক্ত করতে হবে। এই starter build-এ ভুল রূপান্তর না দেখানোর জন্য conversion engine placeholder রাখা হয়েছে।</div></section>
+<footer>© 2026 Personal Print Media · Online Tools</footer>
+</main>
+<script>
+let loaded={};
+function openTool(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function closeTools(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'});}
+function filterTools(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q)?'block':'none');}
+function loadImage(input,canvasId){let f=input.files[0];if(!f)return;let img=new Image();img.onload=()=>{loaded[canvasId]=img;let c=document.getElementById(canvasId),ctx=c.getContext('2d');c.width=img.width;c.height=img.height;ctx.drawImage(img,0,0);};img.src=URL.createObjectURL(f);}
+function exportCanvas(id,name){let c=document.getElementById(id);if(!c.width){alert('আগে একটি ছবি নির্বাচন করুন');return;}let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/jpeg',.95);a.click();}
+function cropToRatio(img,ratio,w,h,mode='cover'){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='white';x.fillRect(0,0,w,h);let ir=img.width/img.height,or=w/h,sx=0,sy=0,sw=img.width,sh=img.height;if(mode==='cover'){if(ir>or){sw=img.height*or;sx=(img.width-sw)/2}else{sh=img.width/or;sy=(img.height-sh)/2}}let scale=mode==='contain'?Math.min(w/img.width,h/img.height):Math.max(w/sw,h/sh);if(mode==='contain'){let dw=img.width*scale,dh=img.height*scale;x.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}else{x.drawImage(img,sx,sy,sw,sh,0,0,w,h)}return c;}
+function makePrintSize(){let img=loaded.resizeCanvas;if(!img){alert('আগে একটি ছবি নির্বাচন করুন');return;}let s=document.getElementById('printSize').value,mode=document.getElementById('fitMode').value;let w=s==='4r'?1800:1500,h=s==='4r'?1200:1050;let c=cropToRatio(img,w/h,w,h,mode);let out=document.getElementById('resizeCanvas');out.width=w;out.height=h;out.getContext('2d').drawImage(c,0,0);alert('300 DPI print dimensions তৈরি হয়েছে।');}
+async function mergePDFs(){let files=[...document.getElementById('pdfFiles').files];if(files.length<2){alert('কমপক্ষে ২টি PDF নির্বাচন করুন');return;}if(!window.PDFLib){alert('PDF library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');return;}let out=await PDFLib.PDFDocument.create();for(let f of files){let src=await PDFLib.PDFDocument.load(await f.arrayBuffer());let pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p));}let bytes=await out.save(),blob=new Blob([bytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='merged.pdf';a.click();document.getElementById('pdfStatus').innerText='PDF সফলভাবে Merge হয়েছে।';}
+document.getElementById('pdfFiles').addEventListener('change',e=>{document.getElementById('pdfList').innerHTML=[...e.target.files].map((f,i)=>`${i+1}. ${f.name}`).join('<br>')||'কোনো PDF নির্বাচন করা হয়নি।';});
+function calculateAge(){let d=new Date(document.getElementById('dob').value),a=new Date(document.getElementById('asof').value||new Date().toISOString().slice(0,10));if(isNaN(d)||d>a){alert('সঠিক জন্মতারিখ দিন');return;}let y=a.getFullYear()-d.getFullYear(),m=a.getMonth()-d.getMonth(),day=a.getDate()-d.getDate();if(day<0){m--;day+=new Date(a.getFullYear(),a.getMonth(),0).getDate()}if(m<0){y--;m+=12}let next=new Date(a.getFullYear(),d.getMonth(),d.getDate());if(next<=a)next.setFullYear(next.getFullYear()+1);let days=Math.ceil((next-a)/86400000);document.getElementById('ageResult').innerHTML=`<b>${y} বছর ${m} মাস ${day} দিন</b><br>পরবর্তী জন্মদিনে বাকি ${days} দিন।`;}
+document.getElementById('asof').value=new Date().toISOString().slice(0,10);
+function makeInvoice(){let lines=document.getElementById('items').value.trim().split('\n').filter(Boolean),rows=[],sum=0;for(let l of lines){let p=l.split(',').map(x=>x.trim()),q=Number(p[1]),r=Number(p[2]);if(!p[0]||!Number.isFinite(q)||!Number.isFinite(r))continue;let t=q*r;sum+=t;rows.push(`<tr><td>${p[0]}</td><td>${q}</td><td>${r.toFixed(2)}</td><td>${t.toFixed(2)}</td></tr>`)}let disc=Number(document.getElementById('discount').value)||0,paid=Number(document.getElementById('paid').value)||0,total=Math.max(0,sum-disc);document.getElementById('invoiceResult').innerHTML=`<h3>${escapeHtml(document.getElementById('bizName').value||'Invoice')}</h3><p>Customer: ${escapeHtml(document.getElementById('customer').value||'—')}</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>${rows.join('')}</table><p>Subtotal: ${sum.toFixed(2)}<br>Discount: ${disc.toFixed(2)}<br><b>Grand total: ${total.toFixed(2)}</b><br>Paid: ${paid.toFixed(2)}<br>Due: <b>${(total-paid).toFixed(2)}</b></p>`;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function convertText(){alert('Bijoy conversion engine এখনো সংযুক্ত করা হয়নি। যাচাইকৃত mapping যুক্ত করার পর এই বাটন কাজ করবে।');}
+function copyOutput(){let t=document.getElementById('convertOutput');t.select();document.execCommand('copy');}
+</script>
+</body></html>
